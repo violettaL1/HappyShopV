@@ -71,9 +71,10 @@ public final class UIStyle {
 
     //Label styles
     public static final String labelStyle = "-fx-font-weight: bold; " +
-            "-fx-font-size: 14px; " +
+            "-fx-font-size: 12px; " +
             "-fx-text-fill: black; " +
-            "-fx-background-color: lightblue;";
+            "-fx-background-color: #b3e2f0;" +
+            "-fx-padding: 5px; ";
     //Edited the UI - vi
     public static final String labelTitleStyle = "-fx-font-weight: bold; " +
             "-fx-font-size: 16px; -fx-text-fill: black;";
@@ -132,8 +133,12 @@ public final class UIStyle {
             "-fx-background-color: lightgray";
     public static final String rootStyleYellow = "-fx-padding: 8px; " +
             "-fx-background-color: lightyellow";
+    //Edited the UI - vi
     public static final String rootStylePink = "-fx-padding: 8px; " +
-            "-fx-background-color: lightpink";
+            "-fx-background-color: #F6CACA";
+    //Edited UI - vi
+    public static final String rootStyleRed = "-fx-padding: 8px;" +
+            "-fx-background-color: #9A2B2B;";
 
     //Other styles for future use
     public static final String tooltipStyle = "-fx-background-color: lightyellow; -fx-text-fill: red;";

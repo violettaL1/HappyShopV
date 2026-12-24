@@ -139,7 +139,7 @@ public class WarehouseView  {
         // Divider line between SearchPage and ProductFormPage
         Line line = new Line(0, 0, 0, HEIGHT);
         line.setStrokeWidth(4);
-        line.setStroke(Color.LIGHTGREEN);
+        line.setStroke(Color.RED);
         VBox lineContainer = new VBox(line);
         lineContainer.setPrefWidth(4);
         lineContainer.setAlignment(Pos.CENTER);
@@ -173,14 +173,14 @@ public class WarehouseView  {
         HBox hbSearch = new HBox(10, tfSearchKeyword, btnSearch);
         hbSearch.setAlignment(Pos.CENTER);
 
-        laSearchSummary = new Label("Search Summary");
+        laSearchSummary = new Label("Search Summary: ");
         laSearchSummary.setStyle(UIStyle.labelStyle);
         Button btnEdit = new Button("Edit");
         btnEdit.setStyle(UIStyle.greenFillBtnStyle);
         btnEdit.setOnAction(this::buttonClick);
 
         Button btnDelete = new Button("Delete");
-        btnDelete.setStyle(UIStyle.grayFillBtnStyle);
+        btnDelete.setStyle(UIStyle.redFillBtnStyle);
         btnDelete.setOnAction(this::buttonClick);
 
         HBox hbLaBtns = new HBox(10, laSearchSummary, btnEdit,btnDelete);
@@ -284,7 +284,7 @@ public class WarehouseView  {
 
     private VBox createEditProdcutChild() {
         //HBox for Id Label and TextField
-        Label laId = new Label("ID"+" ".repeat(14));
+        Label laId = new Label("ID:"+" ".repeat(14));
         laId.setStyle(UIStyle.labelStyle);
         tfIdEdit = new TextField();
         tfIdEdit.setEditable(false);
@@ -293,7 +293,7 @@ public class WarehouseView  {
         hbId.setAlignment(Pos.CENTER_LEFT);
 
         // HBox for Price Label and TextField
-        Label laPrice = new Label("Price_£" +" ".repeat(6));
+        Label laPrice = new Label("Price_£:" +" ".repeat(6));
         laPrice.setStyle(UIStyle.labelStyle);
         tfPriceEdit = new TextField();
         tfPriceEdit.setStyle(UIStyle.warehouseProductFormTextFieldStyle);
@@ -301,7 +301,7 @@ public class WarehouseView  {
         hbPrice.setAlignment(Pos.CENTER_LEFT);
 
         //HBox for changing-stock-by Label and TextField
-        Label laChangeBy = new Label("Change by");
+        Label laChangeBy = new Label("Change by:");
         laChangeBy.setStyle(UIStyle.labelStyle);
         tfStockChangeByEdit = new TextField();
         tfStockChangeByEdit.setPromptText("+10 or -5");
@@ -363,7 +363,7 @@ public class WarehouseView  {
 
     private VBox createNewProductChild() {
         //HBox for Id Label and TextField
-        Label laId = new Label("ID"+ " ".repeat(9));
+        Label laId = new Label("ID:"+ " ".repeat(9));
         laId.setStyle(UIStyle.labelStyle);
         tfIdNewPro = new TextField();
         tfIdNewPro.setPromptText("4 digits");
@@ -372,7 +372,7 @@ public class WarehouseView  {
         hbId.setAlignment(Pos.CENTER_LEFT);
 
         // HBox for Price Label and TextField
-        Label laPrice = new Label("Price_£ ");
+        Label laPrice = new Label("Price_£: ");
         laPrice.setStyle(UIStyle.labelStyle);
         tfPriceNewPro = new TextField();
         tfPriceNewPro.setStyle(UIStyle.warehouseProductFormTextFieldStyle);
@@ -380,7 +380,7 @@ public class WarehouseView  {
         hbPrice.setAlignment(Pos.CENTER_LEFT);
 
         //  HBox for stock label and textFiled
-        Label laStock = new Label("Stock" +" ".repeat(4));
+        Label laStock = new Label("Stock:" +" ".repeat(4));
         laStock.setStyle(UIStyle.labelStyle);
         tfStockNewPro = new TextField();
         tfStockNewPro.setStyle(UIStyle.warehouseProductFormTextFieldStyle);
