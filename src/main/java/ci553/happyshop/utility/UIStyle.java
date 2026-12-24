@@ -74,10 +74,14 @@ public final class UIStyle {
             "-fx-font-size: 14px; " +
             "-fx-text-fill: black; " +
             "-fx-background-color: lightblue;";
+    //Edited the UI - vi
     public static final String labelTitleStyle = "-fx-font-weight: bold; " +
-            "-fx-font-size: 16px; -fx-text-fill: purple;";
+            "-fx-font-size: 16px; -fx-text-fill: black;";
+    // Edited the UI -vi
     public static final String labelMulLineStyle = "-fx-font-size: 16px; " +
-            "-fx-background-color: lightpink";
+            "-fx-background-color: rgba(255, 255, 255, 0.57); " +
+            "-fx-font-weight: bold; " + "-fx-text-transform: uppercase; " +
+            "-fx-padding: 5px; ";
     public static final String labelPriceStyle = "-fx-font-size: 16px; " +
             "-fx-background-color: lightyellow";
     public static final String labelLowStockStyle =
@@ -121,7 +125,7 @@ public final class UIStyle {
 
     //Root styles
     public static final String rootStyleGreen = "-fx-padding: 8px; " +
-            "-fx-background-color: lightgreen";
+            "-fx-background-color: #A2D39A";
     public static final String rootStyleBlue = "-fx-padding: 8px; " +
             "-fx-background-color: lightblue";
     public static final String rootStyleGray = "-fx-padding: 8px; " +

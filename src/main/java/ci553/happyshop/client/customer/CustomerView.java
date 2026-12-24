@@ -57,7 +57,7 @@ public class CustomerView  {
         // Create a divider line
         Line line = new Line(0, 0, 0, HEIGHT);
         line.setStrokeWidth(4);
-        line.setStroke(Color.PINK);
+        line.setStroke(Color.GREEN);
         VBox lineContainer = new VBox(line);
         lineContainer.setPrefWidth(4); // Give it some space
         lineContainer.setAlignment(Pos.CENTER);
@@ -108,7 +108,7 @@ public class CustomerView  {
         ivProduct.setPreserveRatio(true); // Image keeps its original shape and fits inside 60×60
         ivProduct.setSmooth(true); //make it smooth and nice-looking
 
-        lbProductText = new Label("Thank you for shopping with us.");
+        lbProductText = new Label("Thank you for shopping with us!");
         lbProductText.setWrapText(true);
         lbProductText.setMinHeight(Label.USE_PREF_SIZE);  // Allow auto-resize
         lbProductText.setStyle(UIStyle.labelMulLineStyle);
@@ -133,7 +133,8 @@ public class CustomerView  {
 
         Button btnCancel = new Button("Cancel");
         btnCancel.setOnAction(this::buttonClicked);
-        btnCancel.setStyle(UIStyle.buttonStyle);
+        // Edited UI - vi
+        btnCancel.setStyle(UIStyle.redFillBtnStyle);
 
         Button btnCheckout = new Button("Check Out");
         btnCheckout.setOnAction(this::buttonClicked);
