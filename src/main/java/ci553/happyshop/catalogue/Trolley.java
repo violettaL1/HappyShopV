@@ -1,6 +1,7 @@
 package ci553.happyshop.catalogue;
 
 import java.util.ArrayList;
+import java.util.Collections;
 
 public class Trolley {
 
@@ -58,8 +59,23 @@ public class Trolley {
      *     }
      * }
      */
+    //Modified method to handle duplicate products in trolley and to sort products
     public void addProduct(Product product) {
-        products.add(product); // product is appended to the end of the trolley
+
+        //loops through the array list and checks if there are duplicates of the product
+        for (Product p: products){
+            if (product.getProductId().equals(p.getProductId())){
+                p.setOrderedQuantity(p.getOrderedQuantity() + product.getOrderedQuantity());
+                return;
+            }
+        }
+
+        // creates a copy to add to products
+        Product copy = new Product(product.getProductId(),
+                product.getProductDescription(), product.getUnitPrice());
+        products.add(copy); // copy of the product is appended to the end of the trolley
+        //Sorts products in ascending order
+        Collections.sort(products);
     }
 
     public ArrayList<Product> getProducts() {
