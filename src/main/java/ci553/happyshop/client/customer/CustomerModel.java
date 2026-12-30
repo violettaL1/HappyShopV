@@ -49,11 +49,18 @@ public class CustomerModel {
     }
 
     //SELECT productID, description, image, unitPrice,inStock quantity
-    void search(){
+    void search() {
         String productId = cusView.tfId.getText().trim();
-        if(!productId.isEmpty()){
-            searchResult = databaseRW.searchProductById(productId); //search database
-            if(searchResult != null && searchResult.getStockQuantity()>0){
+        String productDesc = cusView.tfKeyword.getText().trim();
+        //checks if fields arent empty
+        if (!productId.isEmpty() || !productDesc.isEmpty()) {
+            if (productId.isEmpty()){
+                //override searchresult to accept arraylists
+                //searchResult = databaseRW.searchProductByKeyword(productDesc); //search database
+            } else if (productDesc.isEmpty()){
+                searchResult = databaseRW.searchProductById(productId); //search database
+            }
+            if (searchResult != null && searchResult.getStockQuantity() > 0) {
                 double unitPrice = searchResult.getUnitPrice();
                 String description = searchResult.getProductDescription();
                 int stock = searchResult.getStockQuantity();
@@ -62,16 +69,15 @@ public class CustomerModel {
                 String quantityInfo = stock < 100 ? String.format("\n%d units left.", stock) : "";
                 searchResultProductText = baseInfo + quantityInfo;
                 System.out.println(searchResultProductText);
-            }
-            else{
-                searchResult =null;
+            } else {
+                searchResult = null;
                 searchResultProductText = "No Product was found with ID " + productId;
                 System.out.println("No Product was found with ID " + productId);
             }
         }else{
             searchResult =null;
-            searchResultProductText = "Please type ProductID";
-            System.out.println("Please type ProductID.");
+            searchResultProductText = "Please type ProductID or a Product Keyword";
+            System.out.println("Please type ProductID or a Product Keyword.");
         }
         updateView();
     }
