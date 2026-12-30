@@ -25,7 +25,7 @@ public class CustomerModel {
     private Product searchResult =null; // product found from search
     private Trolley trolley =  new Trolley(); // holds the products currently in the customer's trolley
 
-    //private RemoveProductNotifier removeProductNotifier = new RemoveProductNotifier();
+    public RemoveProductNotifier removeProductNotifier = new RemoveProductNotifier();
 
     // Data passed to CustomerView for UI updates (including search, trolley and receipt page)
     private String searchResultImageName = "imageHolder.jpg";
@@ -50,6 +50,7 @@ public class CustomerModel {
 
     //SELECT productID, description, image, unitPrice,inStock quantity
     void search() {
+        //make it so client can search both by keyword and id
         String productId = cusView.tfId.getText().trim();
         String productDesc = cusView.tfKeyword.getText().trim();
         //checks if fields arent empty
@@ -111,6 +112,7 @@ public class CustomerModel {
             ArrayList<Product> insufficientProducts= databaseRW.purchaseStocks(trolley.getProducts());
 
             if(insufficientProducts.isEmpty()){ // If stock is sufficient for all products
+                removeProductNotifier.closeNotifierWindow();
                 //get OrderHub and tell it to make a new Order
                 OrderHub orderHub =OrderHub.getOrderHub();
                 Order theOrder = orderHub.newOrder(trolley.getProducts());
@@ -149,6 +151,7 @@ public class CustomerModel {
                 //You can use the provided RemoveProductNotifier class and its showRemovalMsg method for this purpose.
                 //remember close the message window where appropriate (using method closeNotifierWindow() of RemoveProductNotifier class)
                 searchResultProductText = "Checkout failed due to insufficient stock for the following products:\n" + errorMsg.toString();
+                removeProductNotifier.showRemovalMsg(errorMsg.toString());
                 System.out.println("stock is not enough");
             }
         }
