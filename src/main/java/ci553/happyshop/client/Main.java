@@ -12,6 +12,7 @@ import ci553.happyshop.client.warehouse.*;
 import ci553.happyshop.orderManagement.OrderHub;
 import ci553.happyshop.storageAccess.DatabaseRW;
 import ci553.happyshop.storageAccess.DatabaseRWCreator;
+import ci553.happyshop.utility.PlaySound;
 import javafx.application.Application;
 import javafx.stage.Stage;
 
@@ -167,6 +168,8 @@ public class Main extends Application {
         model.alertSimulator = alertSimulator;
         historyWindow.warehouseView = view;
         alertSimulator.warehouseView = view;
+
+        PlaySound.playBGMusic();
     }
 
     //starts the EmergencyExit GUI, - used to close the entire application immediatelly

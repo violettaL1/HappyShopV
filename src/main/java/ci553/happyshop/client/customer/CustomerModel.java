@@ -5,6 +5,7 @@ import ci553.happyshop.catalogue.Product;
 import ci553.happyshop.catalogue.Trolley;
 import ci553.happyshop.storageAccess.DatabaseRW;
 import ci553.happyshop.orderManagement.OrderHub;
+import ci553.happyshop.utility.PlaySound;
 import ci553.happyshop.utility.StorageLocation;
 import ci553.happyshop.utility.ProductListFormatter;
 
@@ -23,6 +24,8 @@ public class CustomerModel {
 
     private Product searchResult =null; // product found from search
     private Trolley trolley =  new Trolley(); // holds the products currently in the customer's trolley
+
+    //private RemoveProductNotifier removeProductNotifier = new RemoveProductNotifier();
 
     // Data passed to CustomerView for UI updates (including search, trolley and receipt page)
     private String searchResultImageName = "imageHolder.jpg";
@@ -97,8 +100,9 @@ public class CustomerModel {
             // If any products are insufficient, the update will be rolled back.
             // If all products are sufficient, the database will be updated, and insufficientProducts will be empty.
             // Note: If the trolley is already organized (merged and sorted), grouping is unnecessary.
-            ArrayList<Product> groupedProducts= groupProductsById(trolley.getProducts());
-            ArrayList<Product> insufficientProducts= databaseRW.purchaseStocks(groupedProducts);
+//            ArrayList<Product> groupedProducts= groupProductsById(trolley.getProducts());
+//            ArrayList<Product> insufficientProducts= databaseRW.purchaseStocks(groupedProducts);
+            ArrayList<Product> insufficientProducts= databaseRW.purchaseStocks(trolley.getProducts());
 
             if(insufficientProducts.isEmpty()){ // If stock is sufficient for all products
                 //get OrderHub and tell it to make a new Order
@@ -123,6 +127,10 @@ public class CustomerModel {
                             .append(p.getProductDescription()).append(" (Only ")
                             .append(p.getStockQuantity()).append(" available, ")
                             .append(p.getOrderedQuantity()).append(" requested)\n");
+//                    trolley.getProducts().removeIf(
+//                            item -> item.getProductId().equals(p.getProductId())); //removes the product from the trolley
+                    //removeProductNotifier.showRemovalMsg("lol"); //need to get the window to show
+                    //if customer clicks cancel in that window --> close it
                 }
                 searchResult =null;
 
@@ -130,6 +138,8 @@ public class CustomerModel {
                 // Add the following logic here:
                 // 1. Remove products with insufficient stock from the trolley.
                 // 2. Trigger a message window to notify the customer about the insufficient stock, rather than directly changing displayLaSearchResult.
+
+                //removeProductNotifier.showRemovalMsg("lol");
                 //You can use the provided RemoveProductNotifier class and its showRemovalMsg method for this purpose.
                 //remember close the message window where appropriate (using method closeNotifierWindow() of RemoveProductNotifier class)
                 searchResultProductText = "Checkout failed due to insufficient stock for the following products:\n" + errorMsg.toString();
@@ -167,6 +177,7 @@ public class CustomerModel {
         trolley.clear();
         trolleyContentsText ="";
         updateView();
+     //   PlaySound.playClick();
     }
     void closeReceipt(){
         receiptContentsText ="";
