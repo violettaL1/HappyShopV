@@ -100,11 +100,11 @@ public final class UIStyle {
             "-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold;";
     public static final String alertTitleLabelStyle = "-fx-font-size: 16px; " +
             "-fx-font-weight: bold; " +
-            "-fx-text-fill: red; " + "-fx-background-color: lightblue;";
+            "-fx-text-fill: red; " + "-fx-background-color: lightblue;" ;
     public static final String alertContentTextAreaStyle = "-fx-font-size: 14px;" +
-            "-fx-font-weight: normal;-fx-control-inner-background: lightyellow; -fx-text-fill: darkblue;";
+            "-fx-font-weight: normal;-fx-control-inner-background: white; -fx-text-fill: darkblue;";
     public static final String alertContentUserActionStyle = "-fx-font-size: 14px;" +
-            "-fx-font-weight: normal; -fx-text-fill: green;";
+            "-fx-font-weight: normal; -fx-text-fill: white;"; //edited from green to white
 
     //ListView, used in warehouse search page, display a list of products
     public static final String listViewStyle = "-fx-border-color: #ccc; " +

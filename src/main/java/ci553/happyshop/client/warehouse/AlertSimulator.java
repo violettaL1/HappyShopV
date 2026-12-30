@@ -72,7 +72,7 @@ public class AlertSimulator {
     // Create the Scene (only once)
     private  void createScene() {
         Label laTitle = new Label("\u26A0 Action cannot be completed"); // for emoji ⚠️
-        laTitle.setStyle(UIStyle.alertTitleLabelStyle); //red
+        laTitle.setStyle(UIStyle.alertTitleLabelStyle); //red //+ "-fx-background-color: lightblue;" //edited it
 
         taErrorMsg = new TextArea();
         taErrorMsg.setEditable(false);
