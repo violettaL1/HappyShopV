@@ -1,5 +1,6 @@
 package ci553.happyshop.client.emergency;
 
+import ci553.happyshop.utility.PlaySound;
 import ci553.happyshop.utility.UIStyle;
 import ci553.happyshop.utility.WinPosManager;
 import javafx.application.Platform;

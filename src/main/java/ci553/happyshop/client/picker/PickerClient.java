@@ -1,5 +1,6 @@
 package ci553.happyshop.client.picker;
 
+import ci553.happyshop.utility.PlaySound;
 import javafx.application.Application;
 import javafx.stage.Stage;
 

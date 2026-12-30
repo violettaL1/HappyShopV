@@ -1,5 +1,6 @@
 package ci553.happyshop.client.customer;
 
+import ci553.happyshop.utility.PlaySound;
 import ci553.happyshop.utility.UIStyle;
 import ci553.happyshop.utility.WinPosManager;
 import ci553.happyshop.utility.WindowBounds;
@@ -182,6 +183,7 @@ public class CustomerView  {
             showTrolleyOrReceiptPage(vbTrolleyPage);
         }
         cusController.doAction(action);
+        PlaySound.playClick();
     }
 
 

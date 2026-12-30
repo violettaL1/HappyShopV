@@ -1,5 +1,6 @@
 package ci553.happyshop.client.picker;
 
+import ci553.happyshop.utility.PlaySound;
 import ci553.happyshop.utility.UIStyle;
 import ci553.happyshop.utility.WinPosManager;
 import javafx.event.ActionEvent;
@@ -100,6 +101,7 @@ public class PickerView  {
     private void buttonClicked(ActionEvent event) {
         Button button = (Button) event.getSource();
         String btnText = button.getText();
+        PlaySound.playClick();
         // Based on the button's text, performs the appropriate action and switches the displayed root.
         switch (btnText) {
             case "Pick Next Order":
