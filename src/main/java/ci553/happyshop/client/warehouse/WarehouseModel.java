@@ -4,6 +4,7 @@ import ci553.happyshop.catalogue.Product;
 import ci553.happyshop.storageAccess.DatabaseRW;
 import ci553.happyshop.storageAccess.DbOperationResult;
 import ci553.happyshop.storageAccess.ImageFileManager;
+import ci553.happyshop.utility.PlaySound;
 import ci553.happyshop.utility.StorageLocation;
 
 import java.nio.file.Path;
@@ -196,6 +197,7 @@ public class WarehouseModel {
 
             // Optional early existence check for better UX (may be outdated due to concurrency)
             if (!databaseRW.productExists(id)) {
+                PlaySound.playFail();
                 alertMsg = "\u2022 Product " + id + " no longer exists (it may have been deleted).\n" +
                         " - Use 'Search' to locate the product\n" +
                         " - Or click 'Cancel' to return.";
@@ -215,6 +217,7 @@ public class WarehouseModel {
                 DbOperationResult result = databaseRW.updateProduct(id, validator.description, validator.price, imageName, validator.stockChangeBy);
                 switch (result){
                     case SUCCESS:
+                        PlaySound.playSuccess();
                         if(view.isUserSelectedImageEdit){
                             ImageFileManager.deleteImageFile(StorageLocation.imageFolder, oldImageName); //delete the old image
                             ImageFileManager.copyFileToDestination(view.userSelectedImageUriEdit, StorageLocation.imageFolder,imageName);
@@ -224,6 +227,7 @@ public class WarehouseModel {
                         productBeingEdited =null;
                         break;
                     case NOT_FOUND:
+                        PlaySound.playFail();
                         alertMsg = "• Update failed.\n" +
                                 " - Product " + id + " no longer exists (it may have been deleted by another warehouse staff)\n" +
                                 " - Use 'Search' to locate the product.\n" +
@@ -231,11 +235,13 @@ public class WarehouseModel {
                         updateView(ViewUpdateType.SHOW_ALERT_MESSAGE);
                         break;
                     case INVALID_STOCK:
+                        PlaySound.playFail();
                         alertMsg = "• Update failed.\n" +
                                 " - Stock cannot go below 0.\n";
                         updateView(ViewUpdateType.SHOW_ALERT_MESSAGE);
                         break;
                     case FAILED: //should not happen
+                        PlaySound.playFail();
                         alertMsg = "• Update failed.\n" +
                                 " - Please try again or click 'Cancel' to return.\n";
                         updateView(ViewUpdateType.SHOW_ALERT_MESSAGE);
@@ -264,6 +270,7 @@ public class WarehouseModel {
 
         // Optional early existence check for better UX (duplicate prevention)
         if (databaseRW.productExists(newProductId)) {
+            PlaySound.playFail();
             alertMsg = "\u2022 Product " + newProductId + " already exists.\n" +
                     " - Use 'Search' to locate the product, then 'Edit'\n" +
                     " - Or click 'Cancel' to return.";
@@ -283,15 +290,18 @@ public class WarehouseModel {
             if(databaseRW.insertNewProduct(validator.id, validator.description, validator.price,
                     imageName,validator.stock)){
                 if(ImageFileManager.copyFileToDestination(view.imageUriNewPro, StorageLocation.imageFolder,imageName)){
+                    PlaySound.playSuccess();
                     updateView(ViewUpdateType.PRODUCT_CREATED);
                     newProductId = null;
                 }
                 else{ //copy image failed, should not happen
+                    PlaySound.playFail();
                     alertMsg = "• Copy image failed: try again.\n";
                     databaseRW.deleteProduct(validator.id);
                 }
             }
             else{
+                PlaySound.playFail();
                 alertMsg = "• Insert failed: Product ID " + validator.id + " already exists.\n" +
                         " - Use 'Search' to locate the product, then choose 'Edit'.\n" +
                         " - Or click 'Cancel' to return.\n";
