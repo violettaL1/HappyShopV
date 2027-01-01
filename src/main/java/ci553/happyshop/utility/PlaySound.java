@@ -21,7 +21,7 @@ public class PlaySound {
 
             if (url == null){
                 System.out.println("Sound file not found: " + file);
-                return; //for catchign errors
+                return; //for catching errors
             }
 
             Media media = new Media(url.toExternalForm());
