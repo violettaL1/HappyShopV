@@ -101,14 +101,15 @@ public class PickerView  {
     private void buttonClicked(ActionEvent event) {
         Button button = (Button) event.getSource();
         String btnText = button.getText();
-        PlaySound.playClick();
         // Based on the button's text, performs the appropriate action and switches the displayed root.
         switch (btnText) {
             case "Pick Next Order":
+                PlaySound.playClick();
                 scene.setRoot(vbOrderDetailRoot); // switch to OrderDetailRoot
                 pickerController.doPickNextOrder();
                 break;
             case "Customer Collected":
+                PlaySound.playSuccess();
                 pickerController.doCollected();
                 scene.setRoot(vbOrderMapRoot); // switch back to orderMapRoot
                 break;

@@ -99,10 +99,13 @@ public class PickerModel {
                 assignedOrderState = OrderState.PROGRESSING;
                 notifyOrderHub();// Notify the OrderHub about the state change
                 return; // Exit after handling one order
+            } else if (assignedOrderId==0){
+                // ✅ No order found
+                System.out.println("No orders found for picking at the moment.");
+                return;
+                //changes it so if there arent any orders - it doesnt switch pages
             }
         }
-        // ✅ No order found
-        System.out.println("No orders found for picking at the moment.");
     }
 
     public void doCollected() {

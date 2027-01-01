@@ -12,6 +12,10 @@ public class PlaySound {
     //plays the button click sound
     public static void playClick(){ play("/buttonclick.mp3");}
 
+    public static void playSuccess(){ play("/successclick.mp3");}
+
+    public static void playFail(){ play("/errorclick.mp3");}
+
     private static void play(String file){
             var url = PlaySound.class.getResource(file);
 
