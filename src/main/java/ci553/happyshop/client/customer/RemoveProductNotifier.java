@@ -1,5 +1,6 @@
 package ci553.happyshop.client.customer;
 
+import ci553.happyshop.utility.PlaySound;
 import ci553.happyshop.utility.UIStyle;
 import ci553.happyshop.utility.WindowBounds;
 import javafx.geometry.Pos;
@@ -60,6 +61,7 @@ public class RemoveProductNotifier {
         btnOk.setStyle(UIStyle.alertBtnStyle);
         btnOk.setOnAction(e -> {
             window.close();
+            PlaySound.playClick();
         });
 
         // HBox: Customer action Label + OK button

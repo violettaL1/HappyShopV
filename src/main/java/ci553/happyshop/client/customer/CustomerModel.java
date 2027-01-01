@@ -130,6 +130,7 @@ public class CustomerModel {
                 System.out.println(receiptContentsText);
             }
             else{ // Some products have insufficient stock — build an error message to inform the customer
+                PlaySound.playFail();
                 StringBuilder errorMsg = new StringBuilder();
                 for(Product p : insufficientProducts){
                     errorMsg.append("\u2022 "+ p.getProductId()).append(", ")
