@@ -15,6 +15,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
+import static ci553.happyshop.client.customer.PayNotifier.finalReceipt;
+
 // This class includes TODO comments in addToTrolley() and checkout()
 // indicating possible extension ideas to explore.
 public class CustomerModel {
@@ -26,6 +28,7 @@ public class CustomerModel {
     private Trolley trolley =  new Trolley(); // holds the products currently in the customer's trolley
 
     public RemoveProductNotifier removeProductNotifier = new RemoveProductNotifier();
+    public PayNotifier payNotifier = new PayNotifier();
 
     // Data passed to CustomerView for UI updates (including search, trolley and receipt page)
     private String searchResultImageName = "imageHolder.jpg";
@@ -127,7 +130,8 @@ public class CustomerModel {
                         theOrder.getOrderedDateTime(),
                         ProductListFormatter.buildString(theOrder.getProductList())
                 );
-                PayNotifier.finalReceipt = receiptContentsText;
+                finalReceipt = receiptContentsText;
+                payNotifier.showReceipt(finalReceipt);
                 System.out.println(receiptContentsText);
             }
             else{ // Some products have insufficient stock — build an error message to inform the customer

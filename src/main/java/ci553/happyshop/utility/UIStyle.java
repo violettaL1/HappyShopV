@@ -106,6 +106,12 @@ public final class UIStyle {
     public static final String alertContentUserActionStyle = "-fx-font-size: 14px;" +
             "-fx-font-weight: normal; -fx-text-fill: white;"; //edited from green to white
 
+    //Styles for PayNotifier
+    public static final String smallText = "-fx-font-size: 12px; " +
+            "-fx-font-weight: bold; " +
+            "-fx-text-fill: red; " + "-fx-background-color: lightblue;" ;
+
+
     //ListView, used in warehouse search page, display a list of products
     public static final String listViewStyle = "-fx-border-color: #ccc; " +
             "-fx-border-width: 1px; -fx-background-color: white; -fx-font-size: 14px;";
