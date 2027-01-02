@@ -43,4 +43,6 @@ public class ProductListFormatter {
         sb.append(total);
         return sb.toString();
     }
+
+    //public static double
 }

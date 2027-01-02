@@ -14,12 +14,15 @@ import javafx.scene.layout.HBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
+import javax.swing.*;
+
 public class PayNotifier {
     public CustomerView cusView; //tracking the window of cusView
 
     public static String finalReceipt = "";
+    private static double finalPrice;
 
-    private static int WIDTH = 250;
+    private static int WIDTH = 300;
     private static int HEIGHT = 500;
 
     private Stage window; //window for PayNotifier
@@ -28,21 +31,18 @@ public class PayNotifier {
 
     //Create Scene, similar in style to RemoveProductNotifier to keep consistent UI
     private void createScene(){
-        Label laTitle = new Label("Receipt Copy");
-        //laTitle.setAlignment(Pos.CENTER);
+        Label laTitle = new Label("Receipt");
+        laTitle.setAlignment(Pos.TOP_CENTER);
         laTitle.setStyle(UIStyle.labelTitleStyle);
 
         Label laConfirmation = new Label("Your order total is: "); //INSERT ORDER TOTAL
-        //laConfirmation.setWrapText(true);
         laConfirmation.setStyle(UIStyle.smallTextFieldStyle);
 
         //text area that displays the receipt
         taPaymentMsg = new TextArea();
         taPaymentMsg.setEditable(false);
         taPaymentMsg.setWrapText(true);
-        //taPaymentMsg.setPrefWidth(150);
         taPaymentMsg.setPrefSize(WIDTH/2, HEIGHT-50);
-        //MAKE IT SCROLLABLE
         //taPaymentMsg.setStyle(UIStyle.alertContentTextAreaStyle);
 
         //receipt itself
@@ -50,6 +50,38 @@ public class PayNotifier {
         Label laReceipt = new Label(finalReceipt);
         laReceipt.setWrapText(true);
         laReceipt.setStyle(UIStyle.alertContentUserActionStyle);
+
+        //buttons for paying either in cash or card
+        //set to not visible at first
+        Button btnCash = new Button("Cash");
+        btnCash.setStyle(UIStyle.buttonStyle);
+        btnCash.setVisible(false);
+        btnCash.setOnAction(e -> {
+            //displays thank you message and that it went through?
+            PlaySound.playSuccess();
+        });
+
+        Button btnCard = new Button("Card");
+        btnCard.setStyle(UIStyle.buttonStyle);
+        btnCard.setVisible(false);
+        btnCard.setOnAction(e -> {
+            //displays message about paying at collection
+            // + thank you message
+            PlaySound.playSuccess();
+        });
+
+        //label will change depending on the order sum
+        Label laNotifier = new Label("Please choose your desired payment method: ");
+        laNotifier.setVisible(false);
+        laNotifier.setStyle(UIStyle.smallRedText);
+
+        Button btnCancel = new Button("Cancel");
+        btnCancel.setStyle(UIStyle.redFillBtnStyle);
+        btnCancel.setOnAction(e -> {
+            //goes back to cart
+            PlaySound.playClick();
+            window.close();
+        });
 
         Button btnPay = new Button("Proceed to Payment");
         btnPay.setStyle(UIStyle.buttonStyle);
@@ -59,28 +91,6 @@ public class PayNotifier {
             //if total under x amount --. only pay cash / display msg saying total too small for card payment
             //u
             //REVEAL OTHER BUTTONS AND GREY THEM OUT IF ORDER TOTAL IS BELOW X
-        });
-
-        Label laChoice = new Label("Please choose your desired payment method: ");
-        //laTitle.setStyle();
-
-        //buttons for paying either in cash or cars
-        //set to not visible at first
-        Button btnCash = new Button("Cash");
-        btnCash.setOnAction(e -> {});
-        Button btnCard = new Button("Card");
-        btnCard.setOnAction(e -> {});
-
-        //label will change depending on the order sum
-        Label laNotifier = new Label();
-        //laNotifier.setStyle();
-
-        Button btnCancel = new Button("Cancel");
-        btnCancel.setStyle(UIStyle.redFillBtnStyle);
-        btnCancel.setOnAction(e -> {
-            //goes back to cart
-            PlaySound.playClick();
-            window.close();
         });
 
         // HBox: payment confirmation label + buttons
@@ -97,7 +107,9 @@ public class PayNotifier {
         pane.add(laTitle, 0, 0);
         pane.add(taPaymentMsg, 0, 1);
         pane.add(laConfirmation, 0, 2);
-        pane.add(hbCustomerAction, 0, 3);
+        pane.add(laNotifier,0, 3);
+        pane.add(hbCustomerAction, 0, 4);
+        pane.add(hbCustomerAction2, 0, 5);
         pane.setStyle(UIStyle.rootStyleYellow);
 
         scene = new Scene(pane, WIDTH, HEIGHT);
@@ -136,7 +148,7 @@ public class PayNotifier {
     //close window
     public void closePaymentNotifier(){
         if (window != null && window.isShowing()){
-            createWindow();
+            window.close();
         }
     }
 }

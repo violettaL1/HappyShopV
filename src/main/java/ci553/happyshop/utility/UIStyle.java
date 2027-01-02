@@ -107,9 +107,8 @@ public final class UIStyle {
             "-fx-font-weight: normal; -fx-text-fill: white;"; //edited from green to white
 
     //Styles for PayNotifier
-    public static final String smallText = "-fx-font-size: 12px; " +
-            "-fx-font-weight: bold; " +
-            "-fx-text-fill: red; " + "-fx-background-color: lightblue;" ;
+    public static final String smallRedText = "-fx-font-size: 14px; " +
+            "-fx-text-fill: red; ";
 
 
     //ListView, used in warehouse search page, display a list of products
