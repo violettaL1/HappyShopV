@@ -127,6 +127,7 @@ public class CustomerModel {
                         theOrder.getOrderedDateTime(),
                         ProductListFormatter.buildString(theOrder.getProductList())
                 );
+                PayNotifier.finalReceipt = receiptContentsText;
                 System.out.println(receiptContentsText);
             }
             else{ // Some products have insufficient stock — build an error message to inform the customer
@@ -186,7 +187,6 @@ public class CustomerModel {
         trolley.clear();
         trolleyContentsText ="";
         updateView();
-     //   PlaySound.playClick();
     }
     void closeReceipt(){
         receiptContentsText ="";

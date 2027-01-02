@@ -68,7 +68,6 @@ public class RemoveProductNotifier {
         HBox hbCustomerAction = new HBox(20, laCustomerAction, btnOk);
         hbCustomerAction.setAlignment(Pos.CENTER_LEFT);
 
-        // Top level GridPane layout
         GridPane pane = new GridPane();
         pane.setHgap(5);
         pane.setVgap(5);
@@ -78,7 +77,8 @@ public class RemoveProductNotifier {
         pane.add(hbCustomerAction, 0, 2);
         pane.setStyle(UIStyle.rootStyleRed);
 
-        scene = new Scene(pane, WIDTH, HEIGHT);
+        scene = new Scene(pane, WIDTH, HEIGHT);// Top level GridPane layout
+
     }
 
     private String cutomerActionBuilder(){
