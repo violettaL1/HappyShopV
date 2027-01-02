@@ -2,6 +2,19 @@ package ci553.happyshop.utility;
 
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
+/**
+ * Class handles file retrieval for playing sounds in the programme.
+ * It contains 2 methods that retrieve the relevant sound files when called on..
+ * 1. play() handles different button sounds. It retrieves their relevant file and plays it.
+ * 2. playBGMusic() handles the continuous playing of the background music.
+ *
+ * ..and a further 3 methods that specify which button sound to play
+ * 1. playClick() calls on play() to play a standard button click sound
+ * 2. playSuccess() calls on play() to play a confirmation sound at the end of special operation,
+ * like the successful edit of a product in WarehouseModel.
+ * 3. playfail() calls on play() to play a failure sound - notifying the user an action wasn't successful,
+ * like when the RemoveProductNotifier is called on.
+ */
 
 //created a class to play music sounds
 //to do this i also imported a new maven dependency (see pom.xml)

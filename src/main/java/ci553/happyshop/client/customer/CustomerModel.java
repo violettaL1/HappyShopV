@@ -112,7 +112,7 @@ public class CustomerModel {
             ArrayList<Product> insufficientProducts= databaseRW.purchaseStocks(trolley.getProducts());
 
             if(insufficientProducts.isEmpty()){ // If stock is sufficient for all products
-               //closes window if it wasnt closed beforehand
+               //closes window if it wasn't closed beforehand
                 removeProductNotifier.closeNotifierWindow();
                 //get OrderHub and tell it to make a new Order
                 OrderHub orderHub =OrderHub.getOrderHub();
@@ -132,11 +132,13 @@ public class CustomerModel {
             else{ // Some products have insufficient stock — build an error message to inform the customer
                 PlaySound.playFail();
                 StringBuilder errorMsg = new StringBuilder();
+                StringBuilder errorMsg2 = new StringBuilder(); //separate string builder for error msg in the trolley
                 for(Product p : insufficientProducts){
                     errorMsg.append("\u2022 "+ p.getProductId()).append(", ")
                             .append(p.getProductDescription()).append(" (Only ")
                             .append(p.getStockQuantity()).append(" available, ")
                             .append(p.getOrderedQuantity()).append(" requested)\n");
+                    errorMsg2.append("\u2022 " + p.getProductDescription()).append(" \n");
                 }
                 searchResult =null;
 
@@ -147,7 +149,7 @@ public class CustomerModel {
 
                 //You can use the provided RemoveProductNotifier class and its showRemovalMsg method for this purpose.
                 //remember close the message window where appropriate (using method closeNotifierWindow() of RemoveProductNotifier class)
-                searchResultProductText = "Checkout failed due to insufficient stock for the following products:\n" + errorMsg.toString();
+                searchResultProductText = "Checkout failed! Affected Products:\n" + errorMsg2.toString();
                 //pops up the alert about insufficient stock, prompts user to take action
                 removeProductNotifier.showRemovalMsg(errorMsg.toString());
                 System.out.println("stock is not enough");
