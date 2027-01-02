@@ -19,7 +19,7 @@ public class PayNotifier {
 
     public static String finalReceipt = "";
 
-    private static int WIDTH = 200;
+    private static int WIDTH = 250;
     private static int HEIGHT = 500;
 
     private Stage window; //window for PayNotifier
@@ -28,17 +28,21 @@ public class PayNotifier {
 
     //Create Scene, similar in style to RemoveProductNotifier to keep consistent UI
     private void createScene(){
-        Label laTitle = new Label("Your receipt: ");
+        Label laTitle = new Label("Receipt Copy");
+        //laTitle.setAlignment(Pos.CENTER);
         laTitle.setStyle(UIStyle.labelTitleStyle);
 
-        Label laConfirmation = new Label("If the following information is correct, proceed to payment:");
+        Label laConfirmation = new Label("Your order total is: "); //INSERT ORDER TOTAL
+        //laConfirmation.setWrapText(true);
         laConfirmation.setStyle(UIStyle.smallTextFieldStyle);
 
         //text area that displays the receipt
         taPaymentMsg = new TextArea();
         taPaymentMsg.setEditable(false);
         taPaymentMsg.setWrapText(true);
+        //taPaymentMsg.setPrefWidth(150);
         taPaymentMsg.setPrefSize(WIDTH/2, HEIGHT-50);
+        //MAKE IT SCROLLABLE
         //taPaymentMsg.setStyle(UIStyle.alertContentTextAreaStyle);
 
         //receipt itself
@@ -47,13 +51,14 @@ public class PayNotifier {
         laReceipt.setWrapText(true);
         laReceipt.setStyle(UIStyle.alertContentUserActionStyle);
 
-        Button btnPay = new Button("Pay");
+        Button btnPay = new Button("Proceed to Payment");
         btnPay.setStyle(UIStyle.buttonStyle);
         btnPay.setOnAction(e -> {
             PlaySound.playClick();
             //display option to either pay cash or card
             //if total under x amount --. only pay cash / display msg saying total too small for card payment
             //u
+            //REVEAL OTHER BUTTONS AND GREY THEM OUT IF ORDER TOTAL IS BELOW X
         });
 
         Label laChoice = new Label("Please choose your desired payment method: ");
@@ -79,7 +84,10 @@ public class PayNotifier {
         });
 
         // HBox: payment confirmation label + buttons
-        HBox hbCustomerAction = new HBox(20, laConfirmation, btnCancel, btnPay);
+        HBox hbCustomerAction = new HBox(20, btnCancel, btnPay);
+        hbCustomerAction.setAlignment(Pos.CENTER_LEFT);
+
+        HBox hbCustomerAction2 = new HBox(20, btnCash, btnCard);
         hbCustomerAction.setAlignment(Pos.CENTER);
 
         GridPane pane = new GridPane();
@@ -88,8 +96,9 @@ public class PayNotifier {
 
         pane.add(laTitle, 0, 0);
         pane.add(taPaymentMsg, 0, 1);
-        pane.add(hbCustomerAction, 0, 2);
-        //pane.setStyle();
+        pane.add(laConfirmation, 0, 2);
+        pane.add(hbCustomerAction, 0, 3);
+        pane.setStyle(UIStyle.rootStyleYellow);
 
         scene = new Scene(pane, WIDTH, HEIGHT);
     }
@@ -104,6 +113,7 @@ public class PayNotifier {
         window.initModality(Modality.NONE); //Optional: explicitly set as non-blocking, though this is the default
         window.setTitle("🛒Payment Notifier");
         window.setScene(scene);
+        window.setResizable(false);
 
         //get bounds of betterCustomer window which triggers the ProductRemovalNotifier
         // so that we can put the ProductRemovalNotifier at a suitable position
@@ -113,7 +123,7 @@ public class PayNotifier {
         window.show();
     }
 
-    //displays receipt in text area
+    //shows window
     public void showReceipt(String finalReceipt) {
         if (window ==null ||!window.isShowing() ) {
             createWindow(); // create window if not exists
